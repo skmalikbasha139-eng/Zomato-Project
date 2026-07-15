@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: blooddonate-config
+  namespace: blooddonate
+data:
+  NODE_ENV: "production"
+  APP_PORT: "80"
+  DB_HOST: "postgres-service"
+  DB_PORT: "5432"
+  DB_NAME: "blooddonate"

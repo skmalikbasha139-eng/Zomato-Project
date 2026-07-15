@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: blooddonate-ingress
+  namespace: blooddonate
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: blooddonate.example.com
+      http:
+        paths:
+          - path: /dg
+            pathType: Prefix
+            backend:
+              service:
+                name: dgimage-service
+                port:
+                  number: 80
+          - path: /app
+            pathType: Prefix
+            backend:
+              service:
+                name: appimage-service
+                port:
+                  number: 80
